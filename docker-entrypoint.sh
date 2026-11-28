@@ -3,12 +3,8 @@ set -e
 
 echo "🚀 Starting BillKu API..."
 
-if [ "${1:-}" = "baseline-v1.1.1" ]; then
-  exec node prisma/baseline-v1.1.1.js
-fi
-
-echo "📦 Running database migrations..."
-./node_modules/.bin/prisma migrate deploy
+echo "📦 Syncing database schema to PostgreSQL..."
+./node_modules/.bin/prisma db push --skip-generate
 
 # Seed currencies
 echo "🌱 Seeding initial data..."
